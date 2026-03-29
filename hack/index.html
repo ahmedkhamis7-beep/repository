@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>تنبيه أمني - محاكاة تدريبية</title>
+    <!-- Font Awesome Icons (v6) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* لمنع النسخ العادي، يحاكي شعور الاختراق */
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            font-family: 'Segoe UI', 'Cairo', system-ui, -apple-system, 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: bgPulse 5s infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c); }
+            100% { background: radial-gradient(circle at 80% 70%, #1a1f2e, #050a12); }
+        }
+
+        /* حاوية المحاكاة */
+        .hacked-container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 50, 50, 0.5);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(220, 20, 60, 0.2), 0 0 0 5px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* رأس تحذيري */
+        .warning-header {
+            background: #9b1d2c;
+            background: linear-gradient(95deg, #6a0e1a, #b91c2c);
+            padding: 1rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #ffb347;
+            box-shadow: 0 5px 0 #3b0b12;
+        }
+
+        .warning-header i {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+            animation: glitch 0.8s infinite;
+        }
+
+        .warning-header h1 {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 3px 3px 0 #3b0b12;
+            word-break: keep-all;
+        }
+
+        @keyframes glitch {
+            0% { transform: skew(0deg, 0deg); opacity: 1; text-shadow: -1px 0 red; }
+            20% { transform: skew(2deg, 1deg); text-shadow: 1px 0 blue; }
+            40% { transform: skew(-1deg, -0.5deg); text-shadow: -1px 0 green; }
+            60% { transform: skew(0.5deg, 1deg); opacity: 0.9; }
+            80% { transform: skew(-2deg, -1deg); text-shadow: 2px 0 red; }
+            100% { transform: skew(0deg, 0deg); text-shadow: none; }
+        }
+
+        /* محتوى الاختراق التخيلي */
+        .breach-content {
+            padding: 2rem 2rem 1.5rem;
+            color: #f0f0f0;
+        }
+
+        .glitch-text {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: monospace;
+            text-align: center;
+            color: #ff4d4d;
+            background: #000000aa;
+            padding: 0.7rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            animation: textFlicker 1.2s infinite;
+            border: 1px dashed #ff8888;
+        }
+
+        @keyframes textFlicker {
+            0% { opacity: 1; text-shadow: 0 0 2px red; }
+            25% { opacity: 0.8; text-shadow: -2px 0 5px darkred; }
+            50% { opacity: 1; text-shadow: 2px 2px 8px #ff5555; }
+            75% { opacity: 0.9; text-shadow: -1px -1px 0 #ff0000; }
+            100% { opacity: 1; text-shadow: 0 0 3px red; }
+        }
+
+        .description {
+            background: #11161fe0;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border-right: 8px solid #e63946;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .fake-data {
+            background: #0a0e14;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #9eff9e;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 1px solid #2ecc71;
+            box-shadow: inset 0 0 8px #00000055;
+            margin: 20px 0;
+        }
+
+        .tips-section {
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 1.2rem;
+            padding: 1rem 1.8rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb347;
+        }
+
+        .tips-section h3 {
+            color: #ffb347;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .tips-list li {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: #00000055;
+            padding: 8px 12px;
+            border-radius: 50px;
+        }
+
+        .tips-list li i {
+            width: 28px;
+            color: #2ecc71;
+            font-size: 1.2rem;
+        }
+
+        .warning-footer {
+            background: #000000aa;
+            padding: 1rem;
+            text-align: center;
+            border-top: 1px solid #e63946;
+            font-size: 0.8rem;
+            color: #bbbbbb;
+        }
+
+        button {
+            background: linear-gradient(45deg, #6a0e1a, #aa2e3e);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #3b0b12;
+            width: 100%;
+            max-width: 280px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        button:hover {
+            transform: scale(0.98);
+            background: #b82c3e;
+            box-shadow: 0 2px 0 #3b0b12;
+        }
+
+        .fake-progress {
+            width: 100%;
+            background: #1e1e2a;
+            height: 5px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .fake-progress-bar {
+            width: 68%;
+            height: 100%;
+            background: #e63946;
+            animation: loadingMove 1.8s infinite alternate;
+        }
+        @keyframes loadingMove {
+            0% { width: 20%; background: #ff4444; }
+            100% { width: 85%; background: #ff7777; }
+        }
+
+        i, .fas, .far {
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .glitch-text { font-size: 1.8rem; }
+            .warning-header h1 { font-size: 1.4rem; }
+            .description { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hacked-container">
+    <div class="warning-header">
+        <i class="fas fa-skull-crossbones"></i>
+        <h1>⚠️ تَمَّ رَصْدُ نَشَاطٍ غَيْرُ مَأمُون ⚠️</h1>
+        <i class="fas fa-bug"></i>
+    </div>
+
+    <div class="breach-content">
+        <div class="glitch-text">
+            🔓 SYSTEM COMPROMISED 🔓
+        </div>
+
+        <div class="description">
+            <i class="fas fa-terminal" style="margin-left: 8px;"></i> 
+            <strong>محاكاة تدريبية أمنية (للتوعية فقط)</strong> — تم تنفيذ سيناريو اختراق وهمي في بيئة معزولة. 
+            الهدف هو توضيح كيف قد تظهر ثغرات المواقع الحقيقية، ونشر ثقافة الأمن السيبراني بشكل أخلاقي.
+            <div class="fake-progress" style="margin-top: 15px;">
+                <div class="fake-progress-bar"></div>
+            </div>
+            <div style="font-size: 0.75rem; margin-top: 6px;"><i class="fas fa-database"></i> استخراج بيانات تجريبية ... (محاكاة)</div>
+        </div>
+
+        <!-- بيانات وهمية مزيفة تُستخدم للتوعية (ليست حقيقية) -->
+        <div class="fake-data">
+            <i class="fas fa-code"></i> [DUMP_DATA_SIMULATION] <br>
+            ----------------------------------------<br>
+            [+] TARGET: training-lab.local<br>
+            [+] SESSION_ID: 0x7F3A_4C5B_9E21 (مُشَفَّر تجريبي)<br>
+            [+] USER_AGENT: Mozilla/5.0 (محاكي هجوم)<br>
+            [+] COOKIE_SAMPLE: session=HACKED_DEMO; flag=CTF{just_for_education}<br>
+            [+] SQLi_Payload: ' OR '1'='1'; -- (اختبار تعليمي)<br>
+            [+] FOUND_FILE: /etc/security_warning (ملف إيضاحي)<br>
+            ----------------------------------------<br>
+            <span style="color:#ffaa66;"># هَذِهِ البَيَانَاتِ وَهْمِيَّةٌ بِأَهْدَافٍ تَوْعَوِيَّةٍ</span>
+        </div>
+
+        <!-- نصائح أمنية قيمة -->
+        <div class="tips-section">
+            <h3><i class="fas fa-shield-haltered"></i> نصائح للحماية من الاختراقات الحقيقية</h3>
+            <ul class="tips-list">
+                <li><i class="fas fa-check-circle"></i> <strong>استخدم كلمات مرور فريدة وقوية</strong> – مزيج من أحرف كبيرة وصغيرة وأرقام ورموز.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>فعّل المصادقة الثنائية (2FA)</strong> على حساباتك الرئيسية والبريد الإلكتروني.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>لا تنقر على الروابط المشبوهة</strong> في الرسائل أو البريد العشوائي (Phishing).</li>
+                <li><i class="fas fa-check-circle"></i> <strong>حافظ على تحديث المتصفح ونظام التشغيل والبرامج</strong> لسد الثغرات الأمنية.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>استخدم مدير كلمات مرور موثوقاً</strong> لتجنب إعادة استخدام نفس كلمة المرور.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>تفحص أذونات المواقع والإضافات</strong> ولا تمنح صلاحيات غير ضرورية.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>راقب الروابط قبل النقر</strong> (Hover over link) وتأكد من أنها تنتمي للنطاق الأصلي.</li>
+            </ul>
+        </div>
+
+        <!-- منطقة تأثير إضافي بسيط (إشعار تعليمي) -->
+        <div style="background:#00000088; border-radius: 16px; padding: 10px; margin: 15px 0 0 0; text-align: center;">
+            <i class="fas fa-info-circle" style="color:#2ecc71;"></i> 
+            <span style="font-size:0.9rem;">هذه الصفحة محاكاة تفاعلية ولا تقوم بأي عمليات خبيثة حقيقية. الهدف رفع الوعي الأمني.</span>
+        </div>
+
+        <button id="resetBtn"><i class="fas fa-broom"></i> إعادة ضبط المحاكاة / تنبيه تدريبي</button>
+    </div>
+
+    <div class="warning-footer">
+        <i class="fas fa-exclamation-triangle"></i> اختراق أخلاقي تعليمي – تم تطوير الصفحة لأغراض تدريب المتخصصين في الأمن السيبراني. لا تستخدم المحتوى بشكل ضار.
+    </div>
+</div>
+
+<script>
+    (function() {
+        // محاكاة سلوك "اختراق" بسيط ومؤقت: تغيير النصوص أو إظهار تنبيهات تعليمية (غير ضار).
+        const glitchEl = document.querySelector('.glitch-text');
+        const fakeDataBlock = document.querySelector('.fake-data');
+        const resetButton = document.getElementById('resetBtn');
+        
+        // تأثير وهمي (إظهار رسالة عائمة)
+        function showFakeWarning() {
+            const msgDiv = document.createElement('div');
+            msgDiv.innerText = '⚠️ محاكاة: تم اكتشاف هجوم SQLi وهمي في النموذج التعليمي ⚠️';
+            msgDiv.style.position = 'fixed';
+            msgDiv.style.bottom = '20px';
+            msgDiv.style.left = '20px';
+            msgDiv.style.right = '20px';
+            msgDiv.style.backgroundColor = '#0a0f1e';
+            msgDiv.style.color = '#ffbb88';
+            msgDiv.style.padding = '10px 20px';
+            msgDiv.style.borderRadius = '40px';
+            msgDiv.style.border = '1px solid #e63946';
+            msgDiv.style.zIndex = '9999';
+            msgDiv.style.fontSize = '0.8rem';
+            msgDiv.style.textAlign = 'center';
+            msgDiv.style.backdropFilter = 'blur(15px)';
+            msgDiv.style.fontFamily = 'monospace';
+            msgDiv.style.fontWeight = 'bold';
+            document.body.appendChild(msgDiv);
+            setTimeout(() => {
+                msgDiv.style.opacity = '0';
+                setTimeout(() => msgDiv.remove(), 1000);
+            }, 4000);
+        }
+
+        // تبديل بسيط في المحتوى الوهمي لإظهار ديناميكية "الاختراق"
+        let counter = 0;
+        function flickerSimulation() {
+            if (!glitchEl) return;
+            const originalText = glitchEl.innerText;
+            const hackMessages = ["🔓 ACCESS GRANTED 🔓", "💀 SYSTEM HIJACKED 💀", "⚠️ DATA LEAK SIM ⚠️", "🛡️ EDUCATIONAL MODE 🛡️", "⚡ PWNED DEMO ⚡"];
+            if (counter % 7 === 0) {
+                glitchEl.style.opacity = '0.9';
+                glitchEl.style.textShadow = '0 0 6px red';
+                fakeDataBlock.style.borderColor = '#ff5555';
+                setTimeout(() => {
+                    if(glitchEl) glitchEl.style.textShadow = '';
+                }, 300);
+            }
+            counter++;
+        }
+
+        // إعادة ضبط المظهر (إزالة أي تأثيرات إضافية)
+        function resetSimulation() {
+            if(glitchEl) {
+                glitchEl.innerText = "🔓 SYSTEM COMPROMISED 🔓";
+                glitchEl.style.opacity = '1';
+                glitchEl.style.textShadow = '';
+            }
+            if(fakeDataBlock) {
+                fakeDataBlock.style.borderColor = '#2ecc71';
+            }
+            showFakeWarning();  // تذكير تعليمي
+            // إظهار رسالة في الكونسول (تعليمية)
+            console.log("%c🚨 هذه محاكاة تعليمية – لا يوجد اختراق حقيقي 🚨", "color: #ff7b72; font-size: 14px; background: black; padding: 5px; border-radius: 6px;");
+            alert("🛡️ تنبيه تعليمي: تمت إعادة ضبط العرض التوضيحي. تذكر دائمًا تحديث برامجك واستخدام كلمات مرور آمنة.");
+        }
+        
+        // تأثير تلقائي (محاكاة وميض آمن)
+        setInterval(flickerSimulation, 2800);
+        
+        // عند النقر على زر إعادة الضبط
+        if(resetButton) {
+            resetButton.addEventListener('click', resetSimulation);
+        }
+        
+        // منع أي محاولة لتسجيل بيانات حساسة حقيقية (تأكيد تعليمي)
+        console.log("%c⚠️ بيئة تدريب أمني – جميع البيانات المعروضة وهمية ولا تمثل اختراقاً حقيقياً", "color: #ffaa66; font-size: 12px;");
+        
+        // إضافة إشارة ديناميكية أخرى – شريط تقدم متحرك يظهر بشكل دوري
+        setInterval(() => {
+            const progressDiv = document.querySelector('.fake-progress-bar');
+            if(progressDiv) {
+                let currentWidth = progressDiv.style.width;
+                if(!currentWidth) currentWidth = '68%';
+                let newWidth = (Math.random() * 40 + 40);
+                progressDiv.style.width = newWidth + '%';
+                setTimeout(() => {
+                    if(progressDiv) progressDiv.style.width = '68%';
+                }, 700);
+            }
+        }, 4500);
+        
+        // منع محاولات تنفيذ كود خبيث عبر right-click -> حماية تعليمية
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            // فقط لإظهار رسالة توعوية
+            alert("🔒 خاصية تعليمية: هذه الصفحة محاكاة أمنية. لا توجد بيانات حقيقية.");
+            return false;
+        });
+    })();
+</script>
+</body>
+</html>
